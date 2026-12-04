@@ -1,0 +1,161 @@
+/* =========================================================
+   PassItOn – custom styles (loaded AFTER Bootstrap 5.3)
+   Bootstrap does the layout; this file adds the brand look.
+   ========================================================= */
+
+/* ---- 1. Colours: CSS custom properties + Bootstrap theme overrides ---- */
+:root{
+  --pi-ink:#0f2a1c;          /* very dark green: headings, footer     */
+  --pi-green:#2e7d4f;        /* brand green (5:1 contrast on white)   */
+  --pi-green-dark:#1f5c3a;   /* hover state                           */
+  --pi-mint:#9fe3b2;         /* accent on dark backgrounds            */
+  --pi-cream:#f6faf6;        /* page background                       */
+  --pi-line:#d3e3d6;         /* borders                               */
+  --pi-radius:.75rem;
+
+  --bs-primary:#2e7d4f;
+  --bs-primary-rgb:46,125,79;
+  --bs-link-color:#1f5c3a;
+  --bs-link-color-rgb:31,92,58;
+  --bs-link-hover-color:#0f2a1c;
+  --bs-body-bg:var(--pi-cream);
+}
+
+/* ---- 2. Typography: font stacks, sizes in rem/clamp (responsive units) ---- */
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:1.0625rem;           /* 17px – comfortable reading size */
+  line-height:1.65;
+  color:#243a2e;                 /* dark text on light bg: > 10:1 contrast */
+}
+h1,h2,h3,.navbar-brand{
+  font-family:"Playfair Display",Georgia,"Times New Roman",serif;
+  font-weight:600;
+  color:var(--pi-ink);
+  line-height:1.15;
+}
+h1{font-size:clamp(2rem,5vw,3.5rem)}      /* scales with viewport width */
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+.eyebrow{
+  font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--pi-green-dark);margin-bottom:.5rem;
+}
+
+/* ---- 3. Box model: padding, border, margin, box-shadow ---- */
+section{padding-block:4rem}
+.card{
+  border:1px solid var(--pi-line);
+  border-top:4px solid var(--pi-green);
+  border-radius:var(--pi-radius);
+  box-shadow:0 2px 6px rgba(15,42,28,.06);
+}
+.card-img-top{
+  aspect-ratio:3/2;object-fit:cover;      /* every photo the same shape */
+  border-top-left-radius:calc(var(--pi-radius) - 4px);
+  border-top-right-radius:calc(var(--pi-radius) - 4px);
+}
+
+/* ---- 4. Navbar + buttons (brand colours on Bootstrap classes) ---- */
+.navbar{background-color:var(--pi-cream);border-bottom:1px solid var(--pi-line)}
+.topbar{background:var(--pi-ink);color:#cfe3d4;font-size:.8rem}
+.tint{background-color:#e6f1e8}
+.btn{--bs-btn-border-radius:.4rem}
+.btn-dark{--bs-btn-bg:var(--pi-ink);--bs-btn-border-color:var(--pi-ink);--bs-btn-hover-bg:var(--pi-green-dark);--bs-btn-hover-border-color:var(--pi-green-dark)}
+.navbar-brand{font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:.5rem}
+.navbar .nav-link{font-weight:500}
+.navbar .nav-link.active{color:var(--pi-ink);box-shadow:inset 0 -3px 0 var(--pi-green)}
+
+.btn-primary{
+  --bs-btn-bg:var(--pi-green);--bs-btn-border-color:var(--pi-green);
+  --bs-btn-hover-bg:var(--pi-green-dark);--bs-btn-hover-border-color:var(--pi-green-dark);
+  --bs-btn-active-bg:var(--pi-green-dark);--bs-btn-active-border-color:var(--pi-green-dark);
+  --bs-btn-focus-shadow-rgb:46,125,79;
+  font-weight:600;
+}
+.btn-outline-primary{
+  --bs-btn-color:var(--pi-green-dark);--bs-btn-border-color:var(--pi-green);
+  --bs-btn-hover-bg:var(--pi-green);--bs-btn-hover-border-color:var(--pi-green);
+  --bs-btn-active-bg:var(--pi-green-dark);--bs-btn-active-border-color:var(--pi-green-dark);
+  font-weight:600;
+}
+
+/* ---- 5. Navbar toggler WITHOUT JavaScript ----
+   A visually hidden checkbox + a <label> styled as Bootstrap's toggler.
+   When the box is ticked, the collapsed menu is shown.                  */
+.nav-toggle-input:checked ~ .navbar-collapse{display:block}
+.navbar-toggler{cursor:pointer}
+.nav-toggle-input:focus-visible ~ .navbar-toggler{outline:3px solid var(--pi-green);outline-offset:2px}
+
+/* ---- 6. Hero: photo + dark green overlay (gradient), centred text ---- */
+.hero{
+  background-color:var(--pi-ink);
+  background-image:
+    linear-gradient(100deg,rgba(15,42,28,.9) 0%,rgba(15,42,28,.65) 55%,rgba(15,42,28,.5) 100%),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Indian_school_children_at_Hnahthial.jpg?width=1400");
+  background-size:cover;background-position:center;
+  color:#e6f2e9;
+  padding-block:clamp(3.5rem,9vw,7rem);
+}
+.hero h1{color:#fff;max-width:20ch;font-weight:700;font-size:clamp(2.2rem,5.5vw,4rem)}
+.hero h1 em{font-style:normal;color:var(--pi-mint)}
+.hero .lead{max-width:44ch;font-size:1.2rem}
+.hero-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:500;padding:.5rem 1rem}
+.hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem;font-size:.95rem;color:#e6f2e9}
+.hero-trust li::before{content:"✔";color:var(--pi-mint);margin-right:.4rem}
+
+/* ---- 7. Transition (hover lift) and animation (fade-in) ---- */
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(31,92,58,.16)}
+
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-inner>*{animation:rise .7s ease both}
+.hero-inner>:nth-child(2){animation-delay:.1s}   /* nth-child selector */
+.hero-inner>:nth-child(3){animation-delay:.2s}
+.hero-inner>:nth-child(4){animation-delay:.3s}
+.hero-inner>:nth-child(5){animation-delay:.4s}
+
+/* ---- 8. Selectors showcase: attribute, child, pseudo-element ---- */
+a[href^="mailto:"]::before{content:"✉ ";}              /* attribute selector + ::before */
+a[target="_blank"]::after{content:" ↗";}
+.step-list>li::marker{font-weight:700;color:var(--pi-green)}   /* child combinator */
+tbody tr:nth-child(even) .progress{background-color:#fff}
+
+/* ---- 9. Accessibility: visible keyboard focus + skip link ---- */
+:focus-visible{outline:3px solid var(--pi-green);outline-offset:3px;border-radius:.25rem}
+.skip-link{position:absolute;left:.75rem;top:-4rem;z-index:2000;transition:top .2s}
+.skip-link:focus{top:.75rem}
+
+/* ---- 10. Form feedback (browser validation, no JavaScript) ---- */
+.form-control:user-invalid,.form-select:user-invalid{
+  border-color:var(--bs-form-invalid-border-color,#dc3545);
+  background-color:#fff5f5;
+}
+.form-control:user-valid,.form-select:user-valid{border-color:#198754}
+.form-control:user-invalid ~ .invalid-feedback,
+.form-select:user-invalid ~ .invalid-feedback{display:block}
+.form-check-input:user-invalid ~ .form-check-label{color:#b02a37}
+.form-check-input:user-invalid ~ .invalid-feedback{display:block}
+.required-star{color:#b02a37;font-weight:700}
+
+/* ---- 11. Footer ---- */
+footer{background:var(--pi-ink);color:#cfe3d4}
+footer a{color:#fff}
+footer a:hover{color:var(--pi-mint)}
+footer h2{color:#fff;font-size:1.1rem}
+
+/* ---- 12. Media queries ---- */
+@media (max-width:767.98px){
+  section{padding-block:2.5rem}
+  body{font-size:1rem}
+  .hero .btn{width:100%}               /* full-width tap targets on phones */
+  .hero-trust{flex-direction:column;align-items:center}
+}
+@media (min-width:992px){
+  .navbar .nav-link{padding-inline:.65rem}   /* 6 links + button need to fit at 992px */
+}
+@media (min-width:1200px){
+  .navbar .nav-link{padding-inline:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

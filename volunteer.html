@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer | PassItOn</title>
+<meta name="description" content="Give your time to a verified NGO near you. Sign up in two minutes and we will match you with an NGO in Patiala, Rajpura or Nabha.">
+<meta name="theme-color" content="#0f2a1c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link btn btn-dark" href="#main">Skip to main content</a>
+<div class="topbar">
+  <div class="container d-flex flex-wrap justify-content-between gap-1 py-2">
+    <span>Free for donors and NGOs · Mon–Sat, 10 am to 6 pm</span>
+    <span class="d-none d-md-inline">hello@passiton.org · Helpline: 1800-120-4500</span>
+  </div>
+</div>
+<header class="sticky-top">
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="favicon.svg" width="32" height="32" alt="">PassItOn</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input visually-hidden" aria-label="Show or hide the menu">
+      <label for="nav-toggle" class="navbar-toggler" aria-hidden="true"><span class="navbar-toggler-icon"></span></label>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="ngos.html">Partner NGOs</a></li>
+          <li class="nav-item"><a class="nav-link" href="impact.html">Impact</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="volunteer.html">Volunteer</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact &amp; Join</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary" href="ngos.html#directory">Give now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section>
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Volunteer</li></ol></nav>
+      <h1 class="mb-3">Volunteer with us</h1>
+      <p class="lead mb-5">Not every gift is an item. Give a few hours and help an NGO near you. We will match you with one.</p>
+
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <div class="card">
+            <div class="card-body p-4">
+              <h2 id="vol-title" class="h3 mb-1">Volunteer sign-up</h2>
+              <p class="text-body-secondary mb-4">Fields marked <span class="required-star" aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+
+              <form action="thanks.html" method="get" class="row g-3" aria-labelledby="vol-title">
+
+                <div class="col-md-6">
+                  <label for="v-name" class="form-label">Full name <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="text" class="form-control" id="v-name" name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="e.g. Harpreet Kaur">
+                  <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="v-email" class="form-label">Email <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="email" class="form-control" id="v-email" name="email" required autocomplete="email" placeholder="name@example.com">
+                  <div class="invalid-feedback">Please enter a valid email address, like name@example.com.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="v-phone" class="form-label">Phone <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="tel" class="form-control" id="v-phone" name="phone" required pattern="[0-9+ \-]{8,15}" autocomplete="tel" placeholder="98765 43210" title="8 to 15 digits. You may use +, spaces or hyphens.">
+                  <div class="invalid-feedback">Use 8 to 15 digits. You may include +, spaces or hyphens.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="v-city" class="form-label">City <span class="required-star" aria-hidden="true">*</span></label>
+                  <select class="form-select" id="v-city" name="city" required>
+                    <option value="" selected disabled>Choose one…</option>
+                    <option>Patiala</option>
+                    <option>Rajpura</option>
+                    <option>Nabha</option>
+                    <option>Other nearby town</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose your city.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="v-task" class="form-label">How would you like to help? <span class="required-star" aria-hidden="true">*</span></label>
+                  <select class="form-select" id="v-task" name="task" required>
+                    <option value="" selected disabled>Choose one…</option>
+                    <option value="packing">Sorting and packing</option>
+                    <option value="delivery">Pick-up and delivery</option>
+                    <option value="teaching">Helping children study</option>
+                    <option value="health">Health camp helper</option>
+                    <option value="online">Online help (posts, calls)</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose a way to help.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="v-hours" class="form-label">Hours per week <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="number" class="form-control" id="v-hours" name="hours" required min="1" max="40" step="1" inputmode="numeric" placeholder="e.g. 3">
+                  <div class="invalid-feedback">Enter a whole number from 1 to 40.</div>
+                </div>
+
+                <fieldset class="col-12">
+                  <legend class="form-label fs-6">Days you are free</legend>
+                  <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-mon" name="days" value="mon"><label class="form-check-label" for="d-mon">Mon</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-tue" name="days" value="tue"><label class="form-check-label" for="d-tue">Tue</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-wed" name="days" value="wed"><label class="form-check-label" for="d-wed">Wed</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-thu" name="days" value="thu"><label class="form-check-label" for="d-thu">Thu</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-fri" name="days" value="fri"><label class="form-check-label" for="d-fri">Fri</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="d-sat" name="days" value="sat"><label class="form-check-label" for="d-sat">Sat</label></div>
+                </fieldset>
+
+                <fieldset class="col-12">
+                  <legend class="form-label fs-6">Are you 18 or older? <span class="required-star" aria-hidden="true">*</span></legend>
+                  <div class="form-check form-check-inline"><input class="form-check-input" type="radio" id="a-yes" name="adult" value="yes" required><label class="form-check-label" for="a-yes">Yes</label></div>
+                  <div class="form-check form-check-inline"><input class="form-check-input" type="radio" id="a-no" name="adult" value="no"><label class="form-check-label" for="a-no">No, I am under 18</label></div>
+                </fieldset>
+
+                <div class="col-12">
+                  <label for="v-note" class="form-label">Anything else we should know? <span class="text-body-secondary">(optional)</span></label>
+                  <textarea class="form-control" id="v-note" name="note" rows="3" maxlength="300" placeholder="Skills, languages, a vehicle you can use, and so on."></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="v-consent" name="consent" required>
+                    <label class="form-check-label" for="v-consent">I agree that PassItOn may share my name and phone number with the NGO we match me with. <span class="required-star" aria-hidden="true">*</span></label>
+                    <div class="invalid-feedback">Please tick this box so we can match you.</div>
+                  </div>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-primary btn-lg">Sign me up</button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg">Clear form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h2 class="h4">What volunteers do</h2>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0"><strong>Sorting and packing</strong><br>Make ration kits and sort donated clothes.</li>
+                <li class="list-group-item px-0"><strong>Pick-up and delivery</strong><br>Carry donations from donors to the NGO.</li>
+                <li class="list-group-item px-0"><strong>Helping children study</strong><br>Spend an hour with homework or reading.</li>
+                <li class="list-group-item px-0"><strong>Health camp helper</strong><br>Help with queues, forms and water.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="alert alert-success mb-0" role="note">
+            <h2 class="h5 alert-heading">How matching works</h2>
+            <p class="mb-0">We pass your details to one verified NGO near you. The NGO calls you within three working days to agree a time. You can stop at any time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="mt-5 py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-lg-5">
+        <p class="h4 text-white mb-2">PassItOn</p>
+        <p class="mb-0">Connecting people who give with NGOs who need help. We are not an NGO and we keep no donations.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Explore</h2>
+        <ul class="list-unstyled mb-0">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ngos.html">Partner NGOs</a></li>
+          <li><a href="ngos.html#directory">Current needs</a></li>
+          <li><a href="impact.html">Our impact</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="volunteer.html">Volunteer</a></li>
+          <li><a href="contact.html">Contact &amp; Join</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h2>Contact</h2>
+        <address class="mb-0">
+          PassItOn, Patiala, Punjab<br>
+          <a href="mailto:hello@passiton.org">hello@passiton.org</a><br>
+          <a href="tel:18001204500">1800-120-4500</a><br>
+          Mon–Sat, 10 am to 6 pm
+        </address>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <p class="small mb-0">© 2026 PassItOn. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
